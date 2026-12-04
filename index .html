@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>World Explorer | Discover Our Planet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">🌍</span>
+      <span>WORLD<span class="brand-light">EXPLORER</span></span>
+
+    </a>
+
+    <nav>
+      <a href="#explore">Explore</a>
+      <a href="#countries">Countries</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+
+    <span class="live-status"><span></span> EXPLORE THE PLANET</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR PLANET. YOUR DISCOVERY.</span>
+        <h1>One world.<br><span>Endless discoveries.</span></h1>
+        <p>
+          Travel around our beautiful planet. Discover countries,
+
+          explore cultures and test your geography knowledge.
+        </p>
+        <a class="primary-button" href="#explore">Start Exploring <span>↗</span></a>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong>7</strong><span>Continents</span></div>
+        <div><strong>5</strong><span>Oceans</span></div>
+        <div><strong>1</strong><span>Home planet</span></div>
+      </div>
+    </section>
+
+    <section class="explorer-section" id="explore">
+      <div class="section-heading">
+        <div>
+
+          <span class="eyebrow">INTERACTIVE GLOBE</span>
+          <h2>Explore the Earth</h2>
+        </div>
+        <span class="section-note">DRAG TO ROTATE • SCROLL TO ZOOM</span>
+      </div>
+
+      <div class="explorer-layout">
+        <div class="globe-card">
+          <div class="globe-topline">
+            <span><span class="live-dot"></span> LIVE GLOBE VIEW</span>
+            <span class="globe-coordinates" id="coordinates">EARTH • 3D</span>
+          </div>
+
+          <div id="globe-container">
+            <div id="globe-loading">Loading planet Earth...</div>
+          </div>
+
+
+          <div class="globe-controls">
+            <button id="rotate-btn" class="control-button">Ⅱ Pause</button>
+            <button id="zoom-in" class="control-button">＋ Zoom</button>
+            <button id="zoom-out" class="control-button">－ Zoom</button>
+            <button id="reset-view" class="control-button">↺ Reset</button>
+          </div>
+          <p class="globe-hint">Drag the globe to rotate it. Click the Earth to discover a nearby featured country.</p>
+        </div>
+
+        <aside class="info-card" id="countries">
+          <div class="info-heading">
+            <span class="eyebrow">COUNTRY PROFILE</span>
+            <span class="info-symbol">✦</span>
+
+          </div>
+
+          <div class="country-flag" id="country-flag">🇮🇳</div>
+          <h2 id="country-name">India</h2>
+          <p class="country-continent" id="country-continent">Asia • Southern Asia</p>
+
+          <div class="country-fact" id="country-fact">
+            India is known for its diverse cultures, languages and landscapes.
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <span>🏛️ Capital</span>
+              <strong id="country-capital">New Delhi</strong>
+            </div>
+            <div class="info-item">
+
+              <span>💰 Currency</span>
+              <strong id="country-currency">Indian Rupee</strong>
+            </div>
+            <div class="info-item">
+              <span>🗣️ Language</span>
+              <strong id="country-language">Hindi, English</strong>
+            </div>
+            <div class="info-item">
+              <span>👥 Population</span>
+              <strong id="country-population">About 1.4 billion</strong>
+            </div>
+          </div>
+
+          <div class="country-search">
+            <label for="country-search">Find a country, continent or ocean</label>
+            <div class="search-row">
+              <input id="country-search" list="country-options" placeholder="Search a place...">
+              <datalist id="country-options"></datalist>
+              <button id="search-btn">Go</button>
+            </div>
+            <p id="search-message" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="continents-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE THE WORLD</span>
+          <h2>Seven continents</h2>
+        </div>
+      </div>
+
+      <div class="continent-grid" id="continent-grid">
+        <button class="continent-card" data-continent="Asia"><span>🌏</span><strong>Asia</strong><small>Largest continent</small></button>
+        <button class="continent-card" data-continent="Africa"><span>🌍</span><strong>Africa</strong><small>Rich biodiversity</small></button>
+        <button class="continent-card" data-continent="Europe"><span>🏰</span><strong>Europe</strong><small>Many historic cities</small></button>
+        <button class="continent-card" data-continent="North America"><span>🌎</span><strong>North America</strong><small>Mountains and forests</small></button>
+        <button class="continent-card" data-continent="South America"><span>🌳</span><strong>South America</strong><small>Amazon rainforest</small></button>
+        <button class="continent-card" data-continent="Oceania"><span>🦘</span><strong>Oceania</strong><small>Islands and reefs</small></button>
+        <button class="continent-card" data-continent="Antarctica"><span>🧊</span><strong>Antarctica</strong><small>Icy polar continent</small></button>
+      </div>
+      <p class="continent-message" id="continent-message">Choose a continent to discover a country.</p>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-intro">
+        <span class="eyebrow">TEST YOUR 
+
+KNOWLEDGE</span>
+        <h2>World Explorer Quiz</h2>
+        <p>Think you know our planet? Answer the questions and earn points!</p>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <span id="question-number">QUESTION 1 / 5</span>
+          <span class="score-label">⭐ SCORE: <strong id="score">0</strong></span>
+        </div>
+
+        <div class="progress-track"><div id="progress-bar"></div></div>
+
+        <h3 id="question-text">Which is the largest continent on Earth?</h3>
+        <div class="answer-options" id="answer-options"></div>
+
+
+        <p id="quiz-feedback" aria-live="polite"></p>
+        <button id="next-question" class="primary-button next-button" disabled>Next Question →</button>
+        <div id="quiz-result" hidden></div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <span>🌍</span>
+      <h2>There is always more to discover.</h2>
+      <p>Keep exploring. Keep learning. Take care of our planet.</p>
+      <a href="#explore">Explore again ↑</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>WORLD EXPLORER</span>
+
+    <span>Made for learning • School Exhibition Project</span>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
